@@ -120,6 +120,6 @@ export function place(
         ? value.substring(0, length).padStart(length, " ")
         : value.substring(0, length).padEnd(length, " ");
     for (let i = 0; i < length; i++) {
-        line[startPos - 1 + i] = padded[i];
+        line[startPos - 1 + i] = padded[i]!;
     }
 }
