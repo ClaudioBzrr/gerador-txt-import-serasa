@@ -2,6 +2,7 @@ import * as path from "path";
 import * as fs from "fs";
 import { readSpreadsheet } from "./reader";
 import { buildHeaderLine, buildDetailLine, buildTrailerLine } from "./builder";
+import { startGUI } from "./gui";
 
 function printUsage(): void {
     console.log(`
@@ -22,7 +23,12 @@ Para gerar o template de planilha:
 async function main(): Promise<void> {
     const args = process.argv.slice(2);
 
-    if (args.length === 0 || args[0] === "--help" || args[0] === "-h") {
+    if (args.length === 0) {
+        await startGUI();
+        return;
+    }
+
+    if (args[0] === "--help" || args[0] === "-h") {
         printUsage();
         process.exit(0);
     }

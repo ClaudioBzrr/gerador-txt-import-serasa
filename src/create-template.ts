@@ -1,10 +1,9 @@
 import * as XLSX from "xlsx";
 import * as path from "path";
-import * as fs from "fs";
 
 const TEMPLATE_PATH = path.join(import.meta.dir, "..", "template.xlsx");
 
-function createTemplate(): void {
+function buildWorkbook(): XLSX.WorkBook {
     const workbook = XLSX.utils.book_new();
 
     // ── Config sheet ──────────────────────────────────────────────────────────
@@ -184,8 +183,20 @@ function createTemplate(): void {
     motivoSheet["!cols"] = [{ wch: 8 }, { wch: 50 }];
     XLSX.utils.book_append_sheet(workbook, motivoSheet, "Tabela_MotivoBaixa");
 
+    return workbook;
+}
+
+export function generateTemplateBuffer(): Buffer {
+    const workbook = buildWorkbook();
+    return XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) as Buffer;
+}
+
+function createTemplate(): void {
+    const workbook = buildWorkbook();
     XLSX.writeFile(workbook, TEMPLATE_PATH);
     console.log(`Template criado em: ${TEMPLATE_PATH}`);
 }
 
-createTemplate();
+if (import.meta.main) {
+    createTemplate();
+}
