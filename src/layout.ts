@@ -1,0 +1,125 @@
+// Fixed positions are 1-based as per the layout spec.
+// We use 0-based internally.
+
+export const NATURE_CODES: Record<string, string> = {
+    DC: "DÍVIDAS ORIGINÁRIAS DE CHEQUES",
+    AD: "ADIANTAMENTO A DEPOSITANTES - CONTA CORRENTE DEVEDORA",
+    AG: "EMPRÉSTIMO / FINANCIAMENTO AGRÍCOLA / RURAL-COMERCIAL, INDUS",
+    AL: "ALUGUEL",
+    AR: "ARRENDAMENTO, INCLUSIVE LEASING",
+    C1: "CONSÓRCIO IMÓVEL",
+    C2: "CONSÓRCIO VEÍCULOS PESADOS",
+    C3: "CONSÓRCIO VEÍCULOS",
+    C4: "CONSÓRCIO MOTOCICLETAS E MOTONETAS",
+    C5: "CONSÓRCIO OUTROS BENS MÓVEIS",
+    C6: "CONSÓRCIO PASSAGENS AÉREAS",
+    CA: "OPERAÇÕES DE FINANCIAMENTO DE CÂMBIO EM GERAL",
+    CC: "COTA CONDOMINIAL",
+    CD: "CRÉDITO DIRETO – CREDIÁRIO",
+    CO: "CONSÓRCIO CONTEMPLADO",
+    CP: "CRÉDITO PESSOAL",
+    CR: "IMPEDIDOS DE CRÉDITO RURAL PELO BACEN",
+    CT: "OPERAÇÕES COM CARTÃO DE CRÉDITO",
+    EC: "EMPRÉSTIMOS EM CONTA, CONTA CORRENTE GARANTIDA, CAPITAL DE G",
+    DE: "DÍVIDAS ORIGINÁRIAS DE CHEQUE ELETRÔNICO",
+    DP: "DUPLICATA",
+    EE: "ENERGIA ELÉTRICA-FATURAS DE FORNECIMENTO DE LUZ",
+    EG: "EMPRÉSTIMO CONSIGNADO",
+    FG: "GÁS-FATURAS DE FORNECIMENTO DE GÁS",
+    FI: "CRÉDITOS E FINANCIAMENTOS",
+    HO: "DESPESAS COM HOSPITAIS",
+    IE: "INSTITUIÇÃO DE ENSINO: BOLSA RESTITUÍVEL",
+    IM: "OPERAÇÕES IMOBILIÁRIAS",
+    ME: "MENSALIDADES ESCOLARES",
+    NF: "NOTAS FISCAIS",
+    OA: "OPERAÇÕES AGRÍCOLAS – NEGOCIAÇÕES PRODUTOS RURAIS INSUMOS,SE",
+    OJ: "OPERAÇÕES AJUIZADAS",
+    OO: "OUTRAS OPERAÇÕES",
+    RE: "OPERAÇÕES DE REPASSE, FINAME, 63, RECON ETC.",
+    RR: "ARRECADADORES-PRESTADORES DE SERVIÇOS",
+    SB: "SANEAMENTO BÁSICO-FATURAS DE FORNECIMENTO DE ÁGUA",
+    SF: "SEGURO FIANÇA LOCATÍCIA",
+    SG: "SEGURO GARANTIA",
+    SQ: "SEGURO QUEBRA DE GARANTIA",
+    SR: "SEGURO DE RISCO DECORRIDO",
+    SS: "MENSALIDADE DE PLANO/SEGURO DE SAÚDE",
+    TC: "TERMO DE CONFISSÃO DE DÍVIDA DESCUMPRIDO",
+    TD: "TÍTULOS DESCONTADOS, DUPLICATAS, PROMISSÓRIAS ETC.",
+    TE: "SERVIÇOS DE TELEFONIA MÓVEL PESSOAL / CELULAR – OUTRAS CONTAS",
+    TF: "SERVIÇOS DE TELEFONIA FIXA – OUTRAS CONTAS APÓS RESCISÃO DO",
+    TI: "SERVIÇOS DE DADOS E INTERNET",
+    TM: "SERVIÇOS DE TELEFONIA MÓVEL PESSOAL / CELULAR – RES221/00",
+    TP: "SERVIÇOS DE TELEFONIA / VENDAS DE PRODUTOS – VENDAS DE",
+    TR: "SERVIÇOS DE TELEFONIA – RENEGOCIAÇÃO DA DÍVIDA",
+    TT: "SERVIÇOS DE TELEFONIA FIXA – RES 085/98",
+    WM: "PRESTAÇÃO DE SERVIÇOS-VENDAS DE MERCADORIAS",
+};
+
+export const BAIXA_MOTIVOS: Record<string, string> = {
+    "00": "MOTIVO ANTES DA IMPLANTAÇÃO (PASSADO).",
+    "01": "PAGAMENTO DA DÍVIDA.",
+    "02": "RENEGOCIAÇÃO DA DÍVIDA",
+    "03": "POR SOLICITAÇÃO DO CLIENTE.",
+    "04": "ORDEM JUDICIAL.",
+    "05": "CORREÇÃO DE ENDEREÇO.",
+    "06": "ATUALIZAÇÃO DO VALOR – VALORIZAÇÃO.",
+    "07": "ATUALIZAÇÃO DO VALOR – PAGAMENTO PARCIAL.",
+    "08": "ATUALIZAÇÃO DE DATA.",
+    "09": "CORREÇÃO DO NOME.",
+    "10": "CORREÇÃO DO NÚMERO DO CONTRATO.",
+    "11": "CORREÇÃO DE VÁRIOS DADOS.",
+    "12": "BAIXA POR PERDA DE CONTROLE",
+    "13": "MOTIVO NÃO IDENTIFICADO.",
+    "14": "PONTUALIZAÇÃO DA DÍVIDA.",
+    "15": "BAIXA POR CONCESSÃO DE CRÉDITO.",
+    "16": "INCORPORAÇÃO/MUDANÇA DE TITULARIDADE.",
+    "17": "COMUNICADO DEVOLVIDO DOS CORREIOS",
+    "18": "CORREÇÃO DE DADOS DO COOBRIGADO/AVALISTA.",
+    "19": "RENEGOCIAÇÃO DA DÍVIDA POR ACORDO.",
+    "20": "PAGAMENTO DA DÍVIDA POR DEPÓSITO BÁNCARIO.",
+    "21": "ANÁLISE DE DOCUMENTOS.",
+    "22": "CORREÇÃO DE DADOS PELA LOJA/FILIAL.",
+    "23": "PGTO DA DÍVIDA POR EMISSÃO DE NOTA PROMISSÓRIA.",
+    "24": "ANÁLISE DE DOCUMENTO POR SEGURO.",
+    "25": "DEVOLUÇÃO OU TROCA DE BEM FINANCIADO.",
+    "88": "CARTA/COMPROVANTE NÃO RETORNADO DOS CORREIOS.",
+    "89": "MOTIVOS DIVERSOS.",
+    "90": "FALTA DE DOCUMENTAÇÃO DA DÍVIDA.",
+    "91": "CONTESTAÇÃO/DECLARAÇÃO DO INTERESSADO",
+    "92": "ADITIVO CONTRATUAL.",
+    "93": "EXCLUSÃO POR EXTINÇÃO DO CONTRATO.",
+    "94": "DECURSO DE PRAZO ESPECIAL.",
+    "95": "COMUNICADO DEVOLVIDO DOS CORREIOS.",
+    "96": "DETERMINAÇÃO JUDICIAL.",
+    "97": "DECURSO DE PRAZO.",
+    "98": "DECURSO DE PRAZO CONTRATADO.",
+    "99": "MOTIVO DA BAIXA NÃO INFORMADO.",
+};
+
+// Total line length = 600 chars (594 for data + 7 for sequence = 601? Let's use 600 padded to match example)
+// Example line has 600 chars + newline. We'll build 600-char lines.
+export const LINE_LENGTH = 600;
+
+export function padRight(value: string, length: number): string {
+    return value.substring(0, length).padEnd(length, " ");
+}
+
+export function padLeft(value: string, length: number, char = "0"): string {
+    return value.substring(0, length).padStart(length, char);
+}
+
+// Place a value at a 1-based position in a char array
+export function place(
+    line: string[],
+    startPos: number, // 1-based
+    value: string,
+    length: number,
+    alignRight = false
+): void {
+    const padded = alignRight
+        ? value.substring(0, length).padStart(length, " ")
+        : value.substring(0, length).padEnd(length, " ");
+    for (let i = 0; i < length; i++) {
+        line[startPos - 1 + i] = padded[i];
+    }
+}
