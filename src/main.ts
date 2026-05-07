@@ -3,6 +3,7 @@ import * as fs from "fs";
 import { readSpreadsheet } from "./reader";
 import { buildHeaderLine, buildDetailLine, buildTrailerLine } from "./builder";
 import { startGUI } from "./gui";
+import type { SpreadsheetRow } from "./types";
 
 function printUsage(): void {
     console.log(`
@@ -40,7 +41,7 @@ async function main(): Promise<void> {
         require("./create-template");
     }
 
-    const inputFile = path.resolve(args[0]);
+    const inputFile = path.resolve(args[0] as string);
     if (!fs.existsSync(inputFile)) {
         console.error(`Erro: arquivo não encontrado: ${inputFile}`);
         process.exit(1);
@@ -71,7 +72,7 @@ async function main(): Promise<void> {
     lines.push(buildHeaderLine(config, 1));
 
     for (let i = 0; i < rows.length; i++) {
-        lines.push(buildDetailLine(rows[i], i + 2));
+        lines.push(buildDetailLine(rows[i] as SpreadsheetRow, i + 2));
     }
 
     lines.push(buildTrailerLine(rows.length + 2));

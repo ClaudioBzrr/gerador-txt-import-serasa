@@ -4,6 +4,7 @@ import * as fs from "fs";
 import { readSpreadsheet } from "./reader";
 import { buildHeaderLine, buildDetailLine, buildTrailerLine } from "./builder";
 import { generateTemplateBuffer } from "./create-template";
+import type { SpreadsheetRow } from "./types";
 
 const HTML = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -709,7 +710,7 @@ export async function startGUI(): Promise<void> {
                     const lines: string[] = [];
                     lines.push(buildHeaderLine(config, 1));
                     for (let i = 0; i < rows.length; i++) {
-                        lines.push(buildDetailLine(rows[i], i + 2));
+                        lines.push(buildDetailLine(rows[i] as SpreadsheetRow, i + 2));
                     }
                     lines.push(buildTrailerLine(rows.length + 2));
 
